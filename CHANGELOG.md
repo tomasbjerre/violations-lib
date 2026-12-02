@@ -1,3 +1,8 @@
+## 3.0.5 (2026-11-28)
+
+### Dependency updates
+
+- update dependency gradle to v9.9.3 (#240) ([8dd48](https://github.com/tomasbjerre/violations-lib/commit/8dd48fcb650a9c6) renovate[bot])  
 ## 3.0.4 (2026-11-27)
 
 ### Bug Fixes
