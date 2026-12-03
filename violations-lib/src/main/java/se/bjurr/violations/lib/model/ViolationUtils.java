@@ -31,7 +31,7 @@ public final class ViolationUtils {
   private static String getFileRelativeToCwd(List<Path> allFound, final String file) {
     allFound =
         allFound.stream()
-            .filter((it) -> it.toFile().getAbsolutePath().endsWith(file))
+            .filter(it -> it.toFile().getAbsolutePath().endsWith(file))
             .collect(Collectors.toList());
     if (allFound.isEmpty() || allFound.size() > 1) {
       return file;

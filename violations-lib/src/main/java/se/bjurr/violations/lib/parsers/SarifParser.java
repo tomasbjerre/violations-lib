@@ -282,11 +282,10 @@ public class SarifParser implements ViolationsParser {
   private boolean isSuppressed(final Result result) {
     final List<Suppression> supressions =
         result.getSuppressions().stream()
-            .filter(
-                (it) -> {
-                  return it.getState() != Suppression.State.UNDER_REVIEW
-                      && it.getState() != Suppression.State.REJECTED;
-                })
+            .filter(it -> {
+              return it.getState() != Suppression.State.UNDER_REVIEW
+                  && it.getState() != Suppression.State.REJECTED;
+            })
             .collect(Collectors.toList());
     return !supressions.isEmpty();
   }
