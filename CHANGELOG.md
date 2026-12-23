@@ -1,3 +1,23 @@
+## 3.0.6 (2026-12-23)
+
+### Bug Fixes
+
+-  give each XUnit violation own specifics ([fc637](https://github.com/tomasbjerre/violations-lib/commit/fc6374352cfde85) sharanggupta)  
+
+### Dependency updates
+
+- update dependency gradle to v9.9.4 (#245) ([86106](https://github.com/tomasbjerre/violations-lib/commit/86106ed7647a6e7) renovate[bot])  
+- update dependency tools.jackson.core:jackson-databind to v3.3.1 (#246) ([632fb](https://github.com/tomasbjerre/violations-lib/commit/632fbebd935a01f) renovate[bot])  
+- update plugin se.bjurr.gradle.include-virtual to v1.1.4 (#244) ([cd6d1](https://github.com/tomasbjerre/violations-lib/commit/cd6d18d93412120) renovate[bot])  
+### Other changes
+
+**Merge pull request #247 from sharanggupta/fix/xunit-specifics-per-violation**
+
+* fix: give each XUnit violation its own specifics 
+
+[0c70a](https://github.com/tomasbjerre/violations-lib/commit/0c70a0e03cf283a) Tomas Bjerre *2026-12-23 09:25:46*
+
+
 ## 3.0.5 (2026-11-28)
 
 ### Dependency updates
