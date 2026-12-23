@@ -36,16 +36,15 @@ public class AnsibleLaterParser implements ViolationsParser {
     return Arrays.asList(string.split("\\r?\\n|\\r")).stream()
         .filter(it -> !it.trim().isEmpty())
         .map(it -> JsonMappers.JSON_MAPPER.readValue(it, AnsibleLaterEntry.class))
-        .map(
-            it ->
-                Violation.violationBuilder()
-                    .setFile(it.later_file)
-                    .setMessage(it.message)
-                    .setParser(Parser.ANSIBLELATER)
-                    .setRule(it.later_sid)
-                    .setStartLine(it.later_lineno == null ? Violation.NO_LINE : it.later_lineno)
-                    .setSeverity(this.toSeverity(it.levelname))
-                    .build())
+        .map(it ->
+            Violation.violationBuilder()
+                .setFile(it.later_file)
+                .setMessage(it.message)
+                .setParser(Parser.ANSIBLELATER)
+                .setRule(it.later_sid)
+                .setStartLine(it.later_lineno == null ? Violation.NO_LINE : it.later_lineno)
+                .setSeverity(this.toSeverity(it.levelname))
+                .build())
         .collect(Collectors.toSet());
   }
 

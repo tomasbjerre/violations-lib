@@ -89,7 +89,7 @@ public class Utils {
     String reporters = "";
     final List<Reporter> sorted =
         Arrays.stream(Reporter.values())
-            .sorted(Comparator.comparing((r1) -> r1.getName()))
+            .sorted(Comparator.comparing(r1 -> r1.getName()))
             .collect(Collectors.toList());
     for (final Reporter reporter : sorted) {
       reporters +=

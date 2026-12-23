@@ -22,10 +22,9 @@ public class CodeClimateTransformer {
     final List<Path> allFiles = ViolationUtils.getAllFiles();
     final List<CodeClimate> codeClimates =
         from.stream()
-            .map(
-                violation -> {
-                  return toCodeClimate(allFiles, violation);
-                })
+            .map(violation -> {
+              return toCodeClimate(allFiles, violation);
+            })
             .collect(Collectors.toList());
 
     final Map<String, CodeClimate> codeClimatesPerFingerprint = new TreeMap<>();

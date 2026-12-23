@@ -147,7 +147,8 @@ public class SarifTransformerTest {
           "webResponses" : [ ]
         } ],
         "version" : "2.1.0"
-      }""";
+      }\
+      """;
 
   @Test
   public void testThatViolationsCanBeTransformed() throws Exception {

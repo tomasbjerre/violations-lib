@@ -124,12 +124,12 @@ public class SarifParserReportingDescriptorFinder {
       final ToolComponent tool, final String guid, final DescriptorElementOf lookIn) {
     if (lookIn == DescriptorElementOf.RULES) {
       return tool.getRules().stream()
-          .filter((it) -> it.getGuid() != null && it.getGuid().equals(guid))
+          .filter(it -> it.getGuid() != null && it.getGuid().equals(guid))
           .findFirst();
     }
     if (lookIn == DescriptorElementOf.NOTIFICATIONS) {
       return tool.getNotifications().stream()
-          .filter((it) -> it.getGuid() != null && it.getGuid().equals(guid))
+          .filter(it -> it.getGuid() != null && it.getGuid().equals(guid))
           .findFirst();
     }
     return Optional.empty();
@@ -139,12 +139,12 @@ public class SarifParserReportingDescriptorFinder {
       final ToolComponent tool, final String ruleId, final DescriptorElementOf lookIn) {
     if (lookIn == DescriptorElementOf.RULES) {
       return tool.getRules().stream()
-          .filter((it) -> it.getId() != null && it.getId().equals(ruleId))
+          .filter(it -> it.getId() != null && it.getId().equals(ruleId))
           .findFirst();
     }
     if (lookIn == DescriptorElementOf.NOTIFICATIONS) {
       return tool.getNotifications().stream()
-          .filter((it) -> it.getId() != null && it.getId().equals(ruleId))
+          .filter(it -> it.getId() != null && it.getId().equals(ruleId))
           .findFirst();
     }
     throw new IllegalStateException(lookIn + " cannot find ReportingDescriptor");
@@ -156,7 +156,7 @@ public class SarifParserReportingDescriptorFinder {
 
   private static ToolComponent getToolComponentByGui(final Run run, final String guid) {
     return run.getTool().getExtensions().stream()
-        .filter((it) -> it.getGuid() != null && it.getGuid().equals(guid))
+        .filter(it -> it.getGuid() != null && it.getGuid().equals(guid))
         .findFirst()
         .get();
   }
