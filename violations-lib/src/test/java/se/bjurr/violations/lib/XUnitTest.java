@@ -73,4 +73,31 @@ public class XUnitTest {
     assertThat(violation.getEndLine()) //
         .isEqualTo(0);
   }
+
+  @Test
+  public void testThatSpecificsBelongToEachViolation() {
+    final String rootFolder = getRootFolder();
+
+    final Set<Violation> actual =
+        violationsApi() //
+            .withPattern(".*/xunit/stylelint-test-results.txt$") //
+            .inFolder(rootFolder) //
+            .findAll(XUNIT) //
+            .violations();
+
+    assertThat(actual) //
+        .hasSize(2);
+
+    final Violation first = new ArrayList<>(actual).get(0);
+    assertThat(first.getRule()) //
+        .isEqualTo("max-empty-lines");
+    assertThat(first.getSpecifics().get("testcaseName")) //
+        .isEqualTo("max-empty-lines");
+
+    final Violation second = new ArrayList<>(actual).get(1);
+    assertThat(second.getRule()) //
+        .isEqualTo("no-eol-whitespace");
+    assertThat(second.getSpecifics().get("testcaseName")) //
+        .isEqualTo("no-eol-whitespace");
+  }
 }
