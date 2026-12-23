@@ -80,7 +80,7 @@ public class XUnitParser implements ViolationsParser {
                   .setParser(XUNIT) //
                   .setCategory(type) //
                   .setSeverity(ERROR) //
-                  .setSpecifics(specifics) //
+                  .setSpecifics(new HashMap<>(specifics)) //
                   .setStartLine(0) //
                   .setRule(testcaseName) //
                   .build() //
