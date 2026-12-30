@@ -1,3 +1,21 @@
+## 3.0.7 (2026-12-30)
+
+### Bug Fixes
+
+-  keep parentheses in YAMLlint messages out of the rule ([12df0](https://github.com/tomasbjerre/violations-lib/commit/12df03e2dd8e4e6) Filip Nowakowicz)  
+
+### Dependency updates
+
+- update plugin org.jsonschema2pojo to v1.3.4 (#248) ([dd730](https://github.com/tomasbjerre/violations-lib/commit/dd7306b10c5e2e9) renovate[bot])  
+### Other changes
+
+**Merge pull request #249 from FilipNowakowicz/fix/yamllint-parentheses**
+
+* fix: keep parentheses in YAMLlint messages out of the rule 
+
+[1b7ad](https://github.com/tomasbjerre/violations-lib/commit/1b7ad589bbc3b0f) Tomas Bjerre *2026-12-30 16:16:05*
+
+
 ## 3.0.6 (2026-12-23)
 
 ### Bug Fixes
