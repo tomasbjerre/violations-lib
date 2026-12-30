@@ -29,7 +29,8 @@ public class YAMLlintParser implements ViolationsParser {
     final Set<Violation> violations = new TreeSet<>();
     final List<List<String>> partsPerLine =
         getLines(
-            string, "([^:]*):(\\d+):(\\d+):\\s?\\[(error|warning)\\]([^\\(]+)(\\(([^\\)]+)\\))?");
+            string,
+            "([^:]*):(\\d+):(\\d+):\\s?\\[(error|warning)\\](.+?)(\\s\\(([^()\\s]+)\\))?\\s*$");
     for (final List<String> parts : partsPerLine) {
       final String filename = parts.get(1).trim();
       final Integer line = parseInt(parts.get(2));

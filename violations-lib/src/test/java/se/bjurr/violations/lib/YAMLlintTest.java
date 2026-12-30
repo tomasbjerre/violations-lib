@@ -36,4 +36,24 @@ public class YAMLlintTest {
     assertThat(actual) //
         .hasSize(4);
   }
+
+  @Test
+  public void testThatParenthesesInMessageAreNotTheRule() throws Exception {
+    final String report =
+        "a.yml:1:81: [error] line too long (103 > 80 characters) (line-length)\n"
+            + "a.yml:5:1: [error] too many blank lines (4 > 2) (empty-lines)\r\n"
+            + "a.yml:9:7: [error] trailing spaces (trailing-spaces)\n";
+
+    final Set<Violation> actual = YAMLLINT.getViolationsParser().parseReportOutput(report, null);
+
+    assertThat(actual) //
+        .extracting(Violation::getMessage) //
+        .containsExactlyInAnyOrder(
+            "line too long (103 > 80 characters)",
+            "too many blank lines (4 > 2)",
+            "trailing spaces");
+    assertThat(actual) //
+        .extracting(Violation::getRule) //
+        .containsExactlyInAnyOrder("line-length", "empty-lines", "trailing-spaces");
+  }
 }
